@@ -1,1 +1,1275 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Espace Client Privé - Pictet</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
 
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #ffffff;
+            font-family: "Helvetica Neue", Helvetica, Arial, system-ui, -apple-system, sans-serif;
+            color: #111111;
+            line-height: 1.55;
+        }
+
+        .text-black {
+            color: #111111;
+        }
+
+        .text-bordeaux {
+            color: #7c1926;
+        }
+
+        .top-banner {
+            background-color: #ffffff;
+            color: #111111;
+            font-size: 11px;
+            letter-spacing: 1.5px;
+            padding: 7px 16px;
+            border-bottom: 1px solid #e5e5e5;
+        }
+
+        .top-banner-inner {
+            max-width: 1140px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .header {
+            background-color: #ffffff;
+            border-bottom: 1px solid #111111;
+        }
+
+        .header-inner {
+            max-width: 1140px;
+            margin: 0 auto;
+            padding: 10px 16px 13px 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 16px;
+        }
+
+        .logo-wrap {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 5px;
+        }
+
+        .logo-text {
+            font-family: Georgia, "Times New Roman", serif;
+            font-weight: 400;
+            font-size: 28px;
+            letter-spacing: 3px;
+            color: #111111;
+            display: inline-flex;
+            align-items: center;
+            text-transform: uppercase;
+            line-height: 1;
+        }
+
+        .pictet-dot {
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            background-color: #7c1926;
+            border-radius: 50%;
+            margin-right: 10px;
+            flex-shrink: 0;
+        }
+
+        .logo-sub {
+            font-size: 12px;
+            font-weight: 400;
+            letter-spacing: 0.3px;
+            color: #444444;
+        }
+
+        .logout-btn {
+            background: none;
+            border: 1px solid #111111;
+            color: #111111;
+            padding: 6px 14px;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            margin-top: 2px;
+        }
+
+        .logout-btn:hover {
+            background-color: #111111;
+            color: #ffffff;
+        }
+
+        .main-container {
+            max-width: 1140px;
+            margin: 0 auto;
+            padding: 36px 16px;
+        }
+
+        .card {
+            background-color: #ffffff;
+            border: 1px solid #e0e0e0;
+            border-radius: 2px;
+        }
+
+        .login-card {
+            max-width: 440px;
+            margin: 24px auto;
+            padding: 36px 32px;
+            border-top: 3px solid #111111;
+        }
+
+        .login-title {
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 22px;
+            font-weight: 400;
+            color: #111111;
+            text-align: center;
+            margin: 0 0 8px 0;
+        }
+
+        .login-subtitle {
+            font-size: 13px;
+            color: #555555;
+            text-align: center;
+            margin: 0 0 28px 0;
+        }
+
+        .error-box {
+            background-color: #ffffff;
+            border: 1px solid #7c1926;
+            color: #7c1926;
+            font-size: 13px;
+            padding: 10px 12px;
+            text-align: center;
+            margin-bottom: 18px;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: #111111;
+            margin-bottom: 6px;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 11px 12px;
+            background-color: #ffffff;
+            border: 1px solid #bdbdbd;
+            border-radius: 2px;
+            font-size: 14px;
+            color: #111111;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: #111111;
+        }
+
+        .forgot-link-wrap {
+            text-align: right;
+            margin-bottom: 20px;
+        }
+
+        .forgot-link {
+            font-size: 12px;
+            color: #555555;
+            text-decoration: underline;
+        }
+
+        .forgot-link:hover {
+            color: #111111;
+        }
+
+        .btn-primary {
+            width: 100%;
+            background-color: #111111;
+            color: #ffffff;
+            font-weight: 600;
+            letter-spacing: 1.5px;
+            padding: 13px 16px;
+            border: 1px solid #111111;
+            border-radius: 2px;
+            font-size: 12px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: background-color 0.2s ease;
+        }
+
+        .btn-primary:hover {
+            background-color: #333333;
+        }
+
+        .security-footer {
+            margin-top: 24px;
+            padding-top: 18px;
+            border-top: 1px solid #eeeeee;
+            text-align: center;
+        }
+
+        .security-label {
+            display: block;
+            font-size: 10px;
+            color: #777777;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            margin-bottom: 8px;
+        }
+
+        .security-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background-color: #ffffff;
+            color: #111111;
+            border: 1px solid #d4d4d4;
+            padding: 4px 12px;
+            border-radius: 2px;
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        .dot-status {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background-color: #7c1926;
+        }
+
+        .dashboard {
+            display: flex;
+            flex-direction: column;
+            gap: 28px;
+        }
+
+        .hero-banner {
+            background-color: #111111;
+            color: #ffffff;
+            padding: 28px 32px;
+            border-radius: 2px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .badge-bordeaux {
+            background-color: #7c1926;
+            color: #ffffff;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 1.2px;
+            padding: 4px 10px;
+            border-radius: 2px;
+            text-transform: uppercase;
+        }
+
+        .hero-title {
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 24px;
+            font-weight: 400;
+            letter-spacing: 0.5px;
+            margin: 10px 0 6px 0;
+            color: #ffffff;
+        }
+
+        .hero-sub {
+            font-size: 13px;
+            color: #d4d4d4;
+            margin: 0;
+        }
+
+        .ref-box {
+            background-color: #1c1c1c;
+            padding: 12px 16px;
+            border: 1px solid #333333;
+            text-align: right;
+        }
+
+        .ref-label {
+            display: block;
+            font-size: 10px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: #a3a3a3;
+            margin-bottom: 2px;
+        }
+
+        .ref-code {
+            font-family: monospace;
+            font-size: 14px;
+            font-weight: 700;
+            color: #ffffff;
+        }
+
+        .summary-card {
+            padding: 24px 28px;
+            border-left: 4px solid #7c1926;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 24px;
+            align-items: center;
+        }
+
+        .meta-label {
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+            color: #666666;
+            margin: 0 0 6px 0;
+        }
+
+        .meta-value {
+            font-size: 18px;
+            font-weight: 700;
+            color: #111111;
+            margin: 0;
+        }
+
+        .meta-sub {
+            font-size: 12px;
+            color: #555555;
+            margin: 4px 0 0 0;
+        }
+
+        .total-box {
+            background-color: #ffffff;
+            border: 1px solid #111111;
+            padding: 16px 20px;
+            text-align: right;
+        }
+
+        .total-amount {
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 26px;
+            font-weight: 700;
+            color: #111111;
+            margin: 4px 0;
+        }
+
+        .total-currency {
+            font-family: sans-serif;
+            font-size: 13px;
+            font-weight: 600;
+            color: #111111;
+        }
+
+        .total-ok {
+            font-size: 11px;
+            color: #7c1926;
+            font-weight: 700;
+            margin: 4px 0 0 0;
+        }
+
+        .account-detail-card {
+            padding: 26px 28px;
+            position: relative;
+            border-top: 3px solid #111111;
+        }
+
+        .corner-tag {
+            position: absolute;
+            top: 0;
+            right: 0;
+            background-color: #111111;
+            color: #ffffff;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            padding: 5px 14px;
+            text-transform: uppercase;
+        }
+
+        .ben-name {
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 21px;
+            font-weight: 400;
+            color: #111111;
+            margin: 0 0 4px 0;
+        }
+
+        .ben-role {
+            font-size: 12px;
+            color: #555555;
+            margin: 0 0 20px 0;
+        }
+
+        .allocation-box {
+            padding: 20px;
+            background-color: #ffffff;
+            border: 1px solid #d4d4d4;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 20px;
+            align-items: start;
+        }
+
+        .alloc-item {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 10px;
+            padding: 14px 16px;
+            border: 1px solid #eeeeee;
+            background-color: #fafafa;
+            border-radius: 2px;
+            transition: border-color 0.2s ease, background-color 0.2s ease;
+        }
+
+        .alloc-item.clickable {
+            cursor: pointer;
+        }
+
+        .alloc-item.clickable:hover {
+            border-color: #111111;
+            background-color: #ffffff;
+        }
+
+        .alloc-label {
+            display: block;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            color: #555555;
+        }
+
+        .alloc-amount {
+            font-size: 22px;
+            font-weight: 700;
+            color: #111111;
+        }
+
+        .reserve-lock-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            background-color: #111111;
+            color: #ffffff;
+            border: 1px solid #111111;
+            font-weight: 600;
+            padding: 6px 12px;
+            border-radius: 2px;
+            font-size: 11px;
+            letter-spacing: 0.4px;
+            cursor: pointer;
+            transition: background-color 0.2s ease;
+        }
+
+        .reserve-lock-badge:hover {
+            background-color: #2b2b2b;
+        }
+
+        .lock-icon {
+            width: 13px;
+            height: 13px;
+            fill: currentColor;
+            flex-shrink: 0;
+        }
+
+        .btn-action-wrap {
+            margin-top: 18px;
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .btn-doc {
+            background-color: #111111;
+            color: #ffffff;
+            border: 1px solid #111111;
+            padding: 12px 18px;
+            border-radius: 2px;
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            cursor: pointer;
+            flex: 1;
+            min-width: 240px;
+        }
+
+        .btn-doc:hover {
+            background-color: #333333;
+        }
+
+        .btn-doc-outline {
+            background-color: #ffffff;
+            color: #111111;
+            border: 1px solid #111111;
+        }
+
+        .btn-doc-outline:hover {
+            background-color: #f5f5f5;
+        }
+
+        .status-valid {
+            background-color: #ffffff;
+            color: #111111;
+            border: 1px solid #111111;
+            font-weight: 700;
+            padding: 5px 10px;
+            border-radius: 2px;
+            font-size: 11px;
+            display: inline-block;
+        }
+
+        /* Animation battement de cœur lumineux et scintillant en rouge bordeaux */
+        @keyframes bordeauxHeartbeat {
+            0% {
+                transform: scale(1);
+                background-color: #7c1926;
+                border-color: #7c1926;
+                box-shadow: 0 0 4px rgba(124, 25, 38, 0.45);
+            }
+            14% {
+                transform: scale(1.045);
+                background-color: #9e1f30;
+                border-color: #b82539;
+                box-shadow: 0 0 16px rgba(158, 31, 48, 0.9), 0 0 26px rgba(124, 25, 38, 0.55);
+            }
+            28% {
+                transform: scale(1);
+                background-color: #7c1926;
+                border-color: #7c1926;
+                box-shadow: 0 0 5px rgba(124, 25, 38, 0.5);
+            }
+            42% {
+                transform: scale(1.035);
+                background-color: #961d2d;
+                border-color: #b02336;
+                box-shadow: 0 0 14px rgba(158, 31, 48, 0.85), 0 0 22px rgba(124, 25, 38, 0.5);
+            }
+            70% {
+                transform: scale(1);
+                background-color: #7c1926;
+                border-color: #7c1926;
+                box-shadow: 0 0 4px rgba(124, 25, 38, 0.45);
+            }
+            100% {
+                transform: scale(1);
+                background-color: #7c1926;
+                border-color: #7c1926;
+                box-shadow: 0 0 4px rgba(124, 25, 38, 0.45);
+            }
+        }
+
+        @keyframes shimmerSweep {
+            0% {
+                left: -120%;
+            }
+            45%, 100% {
+                left: 140%;
+            }
+        }
+
+        .status-pending {
+            position: relative;
+            overflow: hidden;
+            background-color: #7c1926;
+            color: #ffffff;
+            border: 1px solid #961d2d;
+            font-weight: 700;
+            padding: 6px 13px;
+            border-radius: 2px;
+            font-size: 11px;
+            letter-spacing: 0.5px;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            cursor: pointer;
+            animation: bordeauxHeartbeat 1.7s infinite ease-in-out;
+            transform-origin: center;
+        }
+
+        .status-pending::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -120%;
+            width: 60%;
+            height: 100%;
+            background: linear-gradient(
+                120deg,
+                rgba(255, 255, 255, 0) 0%,
+                rgba(255, 255, 255, 0.38) 50%,
+                rgba(255, 255, 255, 0) 100%
+            );
+            animation: shimmerSweep 2.4s infinite ease-in-out;
+            pointer-events: none;
+        }
+
+        .pulse-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background-color: #ffffff;
+            box-shadow: 0 0 6px #ffffff;
+            flex-shrink: 0;
+        }
+
+        .click-hint {
+            font-size: 11px;
+            color: #666666;
+            text-decoration: underline;
+        }
+
+        .status-waiting {
+            background-color: #ffffff;
+            color: #555555;
+            border: 1px solid #cccccc;
+            font-weight: 600;
+            padding: 5px 10px;
+            border-radius: 2px;
+            font-size: 11px;
+            display: inline-block;
+        }
+
+        .table-header {
+            padding: 18px 24px;
+            border-bottom: 1px solid #111111;
+            background-color: #ffffff;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .table-title {
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: #111111;
+            margin: 0;
+        }
+
+        .table-sub {
+            font-size: 12px;
+            color: #555555;
+            margin: 3px 0 0 0;
+        }
+
+        .sync-badge {
+            font-size: 11px;
+            font-family: monospace;
+            background-color: #ffffff;
+            border: 1px solid #111111;
+            padding: 4px 10px;
+            color: #111111;
+        }
+
+        .table-scroll {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+            font-size: 14px;
+            background-color: #ffffff;
+        }
+
+        thead th {
+            background-color: #ffffff;
+            color: #111111;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+            padding: 14px 20px;
+            border-bottom: 1px solid #d4d4d4;
+        }
+
+        tbody td {
+            padding: 16px 20px;
+            border-bottom: 1px solid #eeeeee;
+            vertical-align: top;
+            color: #111111;
+        }
+
+        .audit-card {
+            padding: 24px 28px;
+        }
+
+        .audit-title {
+            font-size: 14px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: #111111;
+            margin: 0 0 18px 0;
+        }
+
+        .audit-list {
+            border-left: 2px solid #7c1926;
+            padding-left: 18px;
+            margin-left: 4px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            font-size: 13px;
+        }
+
+        .audit-date {
+            font-family: monospace;
+            font-size: 12px;
+            color: #666666;
+        }
+
+        .audit-text {
+            margin: 4px 0 0 0;
+            color: #111111;
+            font-weight: 400;
+        }
+
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background-color: rgba(0, 0, 0, 0.7);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            padding: 16px;
+            z-index: 50;
+        }
+
+        .modal-backdrop.open {
+            display: flex;
+        }
+
+        .modal-box {
+            background-color: #ffffff;
+            width: 100%;
+            max-width: 780px;
+            border-radius: 2px;
+            border-top: 6px solid #111111;
+            padding: 36px;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+        }
+
+        .modal-box.bordeaux-top {
+            border-top-color: #7c1926;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 16px;
+            right: 22px;
+            background: none;
+            border: none;
+            font-size: 26px;
+            color: #111111;
+            cursor: pointer;
+        }
+
+        .doc-head {
+            border-bottom: 1px solid #111111;
+            padding-bottom: 18px;
+            margin-bottom: 26px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .doc-title {
+            font-family: Georgia, "Times New Roman", serif;
+            text-align: center;
+            font-size: 19px;
+            font-weight: 400;
+            color: #111111;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-bottom: 1px solid #7c1926;
+            padding-bottom: 10px;
+            margin: 0 0 24px 0;
+        }
+
+        .doc-body p {
+            font-size: 15px;
+            color: #111111;
+            line-height: 1.7;
+            margin: 0 0 16px 0;
+            text-align: justify;
+        }
+
+        .doc-info-box {
+            background-color: #fafafa;
+            border-left: 3px solid #7c1926;
+            padding: 14px 18px;
+            margin: 20px 0;
+            font-size: 14px;
+        }
+
+        .doc-info-box.black-border {
+            border-left-color: #111111;
+        }
+
+        .doc-sign-block {
+            margin-top: 32px;
+            padding-top: 20px;
+            border-top: 1px solid #e0e0e0;
+            font-size: 14px;
+            color: #111111;
+        }
+
+        .modal-actions {
+            margin-top: 32px;
+            padding-top: 16px;
+            border-top: 1px solid #e0e0e0;
+            display: flex;
+            justify-content: flex-end;
+            gap: 12px;
+        }
+
+        .btn-print {
+            background-color: #111111;
+            color: #ffffff;
+            border: 1px solid #111111;
+            padding: 10px 18px;
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            cursor: pointer;
+        }
+
+        .btn-close-modal {
+            background-color: #ffffff;
+            color: #111111;
+            border: 1px solid #111111;
+            padding: 10px 18px;
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            cursor: pointer;
+        }
+
+        footer {
+            background-color: #ffffff;
+            border-top: 1px solid #111111;
+            color: #555555;
+            font-size: 12px;
+            padding: 28px 16px;
+            margin-top: 56px;
+        }
+
+        .footer-inner {
+            max-width: 1140px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="top-banner">
+        <div class="top-banner-inner">
+            <span><strong>PICTET</strong> • GESTION DE FORTUNE &amp; COMPTE PRIVÉ</span>
+            <span>GENÈVE • PARIS • LUXEMBOURG</span>
+        </div>
+    </div>
+
+    <header class="header">
+        <div class="header-inner">
+            <div class="logo-wrap">
+                <div class="logo-text">
+                    <span class="pictet-dot"></span>
+                    <span>PICTET</span>
+                </div>
+                <span class="logo-sub">Pictet Suisse | Spécialiste indépendant de l'investissement</span>
+            </div>
+            <button id="logout-btn" class="logout-btn hidden" onclick="logout()">Déconnexion</button>
+        </div>
+    </header>
+
+    <main class="main-container">
+
+        <div id="login-section" class="card login-card">
+            <h2 class="login-title">Espace Client Privé</h2>
+            <p class="login-subtitle">Veuillez vous identifier pour accéder à votre compte</p>
+
+            <div id="login-error" class="error-box hidden">
+                Identifiant ou code d'accès incorrect.
+            </div>
+
+            <form onsubmit="event.preventDefault(); showDashboard();">
+                <div class="form-group">
+                    <label class="form-label" for="client-id">Identifiant Client</label>
+                    <input type="text" id="client-id" required class="form-input" autocomplete="off">
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="access-code">Mot de passe</label>
+                    <input type="password" id="access-code" required class="form-input" autocomplete="off">
+                </div>
+                <div class="forgot-link-wrap">
+                    <a href="#" onclick="alert('Veuillez contacter votre banquier privé dédié Pictet pour toute assistance.'); return false;" class="forgot-link">
+                        Identifiant ou mot de passe oublié ?
+                    </a>
+                </div>
+                <button type="submit" class="btn-primary">Accéder au compte</button>
+            </form>
+
+            <div class="security-footer">
+                <span class="security-label">Sécurité &amp; Confidentialité</span>
+                <div class="security-pill">
+                    <span class="dot-status"></span>
+                    Connexion chiffrée TLS 256-bits
+                </div>
+            </div>
+        </div>
+
+        <div id="dashboard" class="dashboard hidden">
+            <div class="hero-banner">
+                <div>
+                    <span class="badge-bordeaux">Compte Privé &amp; Gestion d'Actifs</span>
+                    <h1 class="hero-title">SYNTHÈSE DU COMPTE PERSONNEL</h1>
+                    <p class="hero-sub">Suivi des avoirs sous gestion, disponibilité des fonds et opérations de mise à disposition</p>
+                </div>
+                <div class="ref-box">
+                    <span class="ref-label">Référence Client</span>
+                    <span class="ref-code">CPT-2026-948210</span>
+                </div>
+            </div>
+
+            <div class="card summary-card">
+                <div>
+                    <p class="meta-label">Titulaire du compte</p>
+                    <p class="meta-value">Adrien Valvert</p>
+                    <p class="meta-sub">Statut : Titulaire unique</p>
+                </div>
+                <div>
+                    <p class="meta-label">IBAN / N° de compte</p>
+                    <p class="meta-value" style="font-family: monospace;">CH93 0041 2894 5120 0450 0</p>
+                    <p class="meta-sub">Compte courant &amp; dépôt à terme (EUR)</p>
+                </div>
+                <div class="total-box">
+                    <p class="meta-label">Solde Total du Compte</p>
+                    <p class="total-amount">6 701 250 <span class="total-currency">EUR</span></p>
+                    <p class="total-ok">● Avoirs certifiés en compte</p>
+                </div>
+            </div>
+
+            <div class="card account-detail-card">
+                <div class="corner-tag">Compte Principal</div>
+                <h2 class="ben-name">Adrien Valvert</h2>
+                <p class="ben-role">Détenteur exclusif des avoirs et ordonnateur unique</p>
+
+                <div class="allocation-box">
+                    <!-- Bloc Solde disponible au déblocage -->
+                    <div class="alloc-item clickable" onclick="openDoc('validation')" title="Cliquez pour consulter la note d'information sur la validation">
+                        <span class="alloc-label">Solde disponible au déblocage / virement (Net)</span>
+                        <span class="alloc-amount">5 850 750 EUR</span>
+                        <button type="button" class="status-pending">
+                            <span class="pulse-dot"></span>
+                            En attente de validation finale
+                        </button>
+                        <span class="click-hint">Consulter la lettre d'information &rarr;</span>
+                    </div>
+
+                    <!-- Bloc Réserve de couverture -->
+                    <div class="alloc-item clickable" onclick="openDoc('reserve')" title="Cliquez pour consulter les détails de la réserve verrouillée">
+                        <span class="alloc-label">Réserve de couverture / liquidités</span>
+                        <span class="alloc-amount" style="font-size: 20px;">850 500 EUR</span>
+                        <button type="button" class="reserve-lock-badge">
+                            <svg class="lock-icon" viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/>
+                            </svg>
+                            Fonds de réserve verrouillés
+                        </button>
+                        <span class="click-hint">Consulter la note de couverture &rarr;</span>
+                    </div>
+                </div>
+
+                <div class="btn-action-wrap">
+                    <button type="button" onclick="openDoc('attestation')" class="btn-doc">
+                        Attestation de solde et de disponibilité des fonds
+                    </button>
+                    <button type="button" onclick="openDoc('releve')" class="btn-doc btn-doc-outline">
+                        Certificat de titularité et conformité bancaire
+                    </button>
+                </div>
+            </div>
+
+            <div class="card" style="overflow: hidden;">
+                <div class="table-header">
+                    <div>
+                        <h3 class="table-title">Suivi des Opérations &amp; Contrôles de Conformité</h3>
+                        <p class="table-sub">État d'avancement des procédures bancaires sur le compte</p>
+                    </div>
+                    <span class="sync-badge">Statut : Synchronisé</span>
+                </div>
+                <div class="table-scroll">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Opération</th>
+                                <th>Département Pictet</th>
+                                <th>Statut</th>
+                                <th>Détails de l'opération</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>1. Cantonnement sécurisé des avoirs</strong></td>
+                                <td>
+                                    <strong style="display:block;">Pictet Gestion Privée</strong>
+                                    <small style="color:#555555;">Service Conservation des Actifs</small>
+                                </td>
+                                <td><span class="status-valid">✓ Validé</span></td>
+                                <td style="font-size:13px; color:#333333;">
+                                    Inscription et sécurisation intégrale des fonds sur le compte personnel de M. Adrien Valvert.
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><strong>2. Vérification d'origine des fonds (AML)</strong></td>
+                                <td>
+                                    <strong style="display:block;">Direction de la Conformité</strong>
+                                    <small style="color:#555555;">Département Lutte Anti-Blanchiment</small>
+                                </td>
+                                <td><span class="status-valid">✓ Validé</span></td>
+                                <td style="font-size:13px; color:#333333;">
+                                    Pièces justificatives approuvées. Conformité réglementaire certifiée sans réserve.
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><strong>3. Autorisation de mise à disposition</strong></td>
+                                <td>
+                                    <strong style="display:block;">Comité des Engagements</strong>
+                                    <small style="color:#555555;">Validation des transferts internationaux</small>
+                                </td>
+                                <td>
+                                    <button type="button" class="status-pending" onclick="openDoc('validation')">
+                                        <span class="pulse-dot"></span>
+                                        En cours
+                                    </button>
+                                </td>
+                                <td style="font-size:13px; color:#333333;">
+                                    Finalisation du protocole de déblocage pour libre disposition des liquidités.
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><strong>4. Exécution des ordres de virement</strong></td>
+                                <td>
+                                    <strong style="display:block;">Salle des Opérations</strong>
+                                    <small style="color:#555555;">Trésorerie &amp; Paiements SEPA / SWIFT</small>
+                                </td>
+                                <td><span class="status-waiting">Programmé</span></td>
+                                <td style="font-size:13px; color:#333333;">
+                                    Activation immédiate des virements sortants dès levée de la réserve technique.
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="card audit-card">
+                <h3 class="audit-title">Journal d'Audit du Compte</h3>
+                <div class="audit-list">
+                    <div>
+                        <span class="audit-date">07 Déc. 2026 — 08:30</span>
+                        <p class="audit-text"><strong>[Conformité]</strong> Revue périodique du compte de M. Adrien Valvert effectuée avec succès.</p>
+                    </div>
+                    <div>
+                        <span class="audit-date">03 Déc. 2026 — 14:15</span>
+                        <p class="audit-text"><strong>[Gestion Privée]</strong> Enregistrement des instructions de gestion et mise à jour du solde certifié.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <div id="doc-modal" class="modal-backdrop" onclick="closeDoc(event)">
+        <div id="modal-box" class="modal-box" onclick="event.stopPropagation()">
+            <button type="button" onclick="closeDoc()" class="modal-close">&times;</button>
+            <div id="modal-body"></div>
+            <div class="modal-actions">
+                <button type="button" onclick="window.print()" class="btn-print">Imprimer / Exporter PDF</button>
+                <button type="button" onclick="closeDoc()" class="btn-close-modal">Fermer</button>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-inner">
+            <div style="display:flex; align-items:center;">
+                <span class="pictet-dot"></span>
+                <strong style="color:#111111; letter-spacing:2px; font-family:Georgia, serif;">PICTET</strong>
+            </div>
+            <span>Espace Client Sécurisé • Tous droits réservés</span>
+        </div>
+    </footer>
+
+    <script>
+        const VALID_ID = "adrien.valvert";
+        const VALID_CODE = "93821406";
+
+        function showDashboard() {
+            const enteredId = document.getElementById('client-id').value.trim();
+            const enteredCode = document.getElementById('access-code').value.trim();
+            const errorBox = document.getElementById('login-error');
+
+            if (enteredId === VALID_ID && enteredCode === VALID_CODE) {
+                errorBox.classList.add('hidden');
+                document.getElementById('login-section').classList.add('hidden');
+                document.getElementById('dashboard').classList.remove('hidden');
+                document.getElementById('logout-btn').classList.remove('hidden');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            } else {
+                errorBox.classList.remove('hidden');
+                document.getElementById('access-code').value = '';
+            }
+        }
+
+        function logout() {
+            document.getElementById('dashboard').classList.add('hidden');
+            document.getElementById('logout-btn').classList.add('hidden');
+            document.getElementById('login-section').classList.remove('hidden');
+            document.getElementById('client-id').value = '';
+            document.getElementById('access-code').value = '';
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function openDoc(type) {
+            const modal = document.getElementById('doc-modal');
+            const modalBox = document.getElementById('modal-box');
+            const body = document.getElementById('modal-body');
+
+            modalBox.classList.remove('bordeaux-top');
+
+            if (type === 'validation') {
+                modalBox.classList.add('bordeaux-top');
+                body.innerHTML = `
+                    <div class="doc-head">
+                        <div class="logo-text"><span class="pictet-dot"></span><span>PICTET</span></div>
+                        <div style="text-align:right; font-size:12px; color:#333333;">
+                            <strong>Notification : PCT-VAL-2026-585</strong><br/>
+                            Date : Décembre 2026
+                        </div>
+                    </div>
+                    <h2 class="doc-title">Note d'Information — Procédure de Validation Finale</h2>
+                    <div class="doc-body">
+                        <p>Cher <strong>M. Adrien Valvert</strong>,</p>
+                        <p>Nous vous confirmons que le capital net disponible de <strong>5 850 750 EUR</strong> inscrit sur votre compte privé <strong>CPT-2026-948210</strong> fait actuellement l'objet de la dernière étape du protocole de mise à disposition.</p>
+                        <div class="doc-info-box">
+                            <strong>Objet de la mise en attente temporaire :</strong><br/>
+                            Conformément aux directives prudentielles régissant les transferts internationaux de capitaux élevés, le <em>Comité des Engagements</em> procède à l'authentification finale des canaux de règlement SEPA / SWIFT avant d'autoriser le déblocage intégral des fonds.
+                        </div>
+                        <p>Les contrôles préalables de conservation et de conformité réglementaire (AML) étant d'ores et déjà validés sans réserve, aucune action supplémentaire n'est requise sur la provenance des avoirs. Dès la levée de cette validation technique, les <strong>5 850 750 EUR</strong> seront immédiatement exécutables pour tout ordre de retrait ou de virement externe.</p>
+                    </div>
+                    <div class="doc-sign-block">
+                        <strong style="display:block;">Comité des Engagements &amp; Salle des Opérations</strong>
+                        <span style="font-size:12px; color:#555555;">Pictet — Banquiers Privés</span>
+                    </div>
+                `;
+            } else if (type === 'reserve') {
+                body.innerHTML = `
+                    <div class="doc-head">
+                        <div class="logo-text"><span class="pictet-dot"></span><span>PICTET</span></div>
+                        <div style="text-align:right; font-size:12px; color:#333333;">
+                            <strong>Réf : PCT-RES-2026-850</strong><br/>
+                            Statut : Cantonnement Immobilisé
+                        </div>
+                    </div>
+                    <h2 class="doc-title">Note Technique — Réserve de Couverture Verrouillée</h2>
+                    <div class="doc-body">
+                        <p>La dotation de <strong>850 500 EUR</strong> affectée à la réserve de couverture du compte <strong>CPT-2026-948210</strong> détenu par <strong>M. Adrien Valvert</strong> constitue le socle prudentiel intangible de votre portefeuille privé.</p>
+                        <div class="doc-info-box black-border">
+                            <strong>Régime de verrouillage et d'intangibilité :</strong><br/>
+                            Ce montant demeure strictement cantonné et verrouillé en garantie de tenue de compte, de couverture des frais d'opérations internationales et de maintien de votre statut de clientèle privée. Il est exclu de tout décaissement courant.
+                        </div>
+                        <p>Cette immobilisation technique garantit la pérennité de vos lignes de règlement et assure l'exécution fluide de vos ordres portant sur le solde principal disponible de <strong>5 850 750 EUR</strong>.</p>
+                    </div>
+                    <div class="doc-sign-block">
+                        <strong style="display:block;">Service Conservation des Actifs &amp; Trésorerie</strong>
+                        <span style="font-size:12px; color:#555555;">Pictet — Banquiers Privés</span>
+                    </div>
+                `;
+            } else if (type === 'attestation') {
+                body.innerHTML = `
+                    <div class="doc-head">
+                        <div class="logo-text"><span class="pictet-dot"></span><span>PICTET</span></div>
+                        <div style="text-align:right; font-size:12px; color:#333333;">
+                            <strong>Réf : PCT-ATT-2026-994</strong><br/>
+                            Date d'émission : Décembre 2026
+                        </div>
+                    </div>
+                    <h2 class="doc-title">Attestation de Solde et de Disponibilité des Fonds</h2>
+                    <div class="doc-body">
+                        <p>Nous soussignés, <strong>Pictet</strong>, certifions par la présente que <strong>M. Adrien Valvert</strong> est titulaire unique du compte référencé <strong>CPT-2026-948210</strong> (IBAN : CH93 0041 2894 5120 0450 0) ouvert dans nos livres.</p>
+                        <p>À ce jour, le solde créditeur global inscrit sur ledit compte s'élève à <strong>6 701 250 EUR</strong>, dont un montant net de <strong>5 850 750 EUR</strong> en cours de mise à disposition immédiate conformément aux instructions du titulaire et après accomplissement des formalités bancaires d'usage.</p>
+                    </div>
+                    <div class="doc-sign-block">
+                        <strong style="display:block;">La Direction de la Gestion Privée</strong>
+                        <span style="font-size:12px; color:#555555;">Pictet — Banquiers Privés</span>
+                    </div>
+                `;
+            } else if (type === 'releve') {
+                body.innerHTML = `
+                    <div class="doc-head">
+                        <div class="logo-text"><span class="pictet-dot"></span><span>PICTET</span></div>
+                        <div style="text-align:right; font-size:12px; color:#333333;">
+                            <strong>Réf : PCT-CONF-2026-948210</strong><br/>
+                            Date d'émission : Décembre 2026
+                        </div>
+                    </div>
+                    <h2 class="doc-title">Certificat de Titularité et de Conformité Bancaire</h2>
+                    <div class="doc-body">
+                        <p>La présente attestation confirme que le compte <strong>CPT-2026-948210</strong> détenu exclusivement par <strong>M. Adrien Valvert</strong> répond intégralement aux exigences réglementaires et de conformité en vigueur au sein de notre établissement.</p>
+                        <p>Les avoirs déposés, comprenant le capital disponible de <strong>5 850 750 EUR</strong> ainsi que la réserve de liquidités de <strong>850 500 EUR</strong>, sont librement administrés par <strong>M. Adrien Valvert</strong> en sa qualité d'unique ayant droit économique.</p>
+                    </div>
+                    <div class="doc-sign-block">
+                        <strong style="display:block;">Direction de la Conformité &amp; des Opérations</strong>
+                        <span style="font-size:12px; color:#555555;">Pictet — Banquiers Privés</span>
+                    </div>
+                `;
+            }
+            modal.classList.add('open');
+        }
+
+        function closeDoc(event) {
+            if (event) event.stopPropagation();
+            document.getElementById('doc-modal').classList.remove('open');
+        }
+    </script>
+</body>
+</html>
